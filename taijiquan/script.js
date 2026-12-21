@@ -49,3 +49,18 @@ languageButton.addEventListener('click', () => {
   languageButton.textContent = currentLanguage === 'sq' ? 'EN' : 'SQ';
   languageButton.setAttribute('aria-label', currentLanguage === 'sq' ? 'Switch to English' : 'Kalo në shqip');
 });
+
+// Block right-click
+document.addEventListener('contextmenu', event => event.preventDefault());
+
+// Block common developer tool keyboard shortcuts
+document.addEventListener('keydown', function(event) {
+    // Block F12
+    if (event.keyCode === 123) {
+        event.preventDefault();
+    }
+    // Block Ctrl+U (View Source) and Ctrl+Shift+I (Inspect Element)
+    if (event.ctrlKey && (event.shiftKey && event.keyCode === 73 || event.keyCode === 85)) {
+        event.preventDefault();
+    }
+});
