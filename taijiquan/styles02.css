@@ -447,7 +447,13 @@ align-items:center
 .instructor-image{
 height:540px;
 position:relative;
-background:url("https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=1200&q=85") center/cover
+/* background:url("https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=1200&q=85") center/cover */
+background: url(assets/images/instrctor_foto_01.jpeg) center/cover;
+}
+.instructor-video{
+    height: 540px;
+    position: relative;
+    background: url(assets/videos/demo001.webm) center/cover;
 }
 
 .image-caption{
