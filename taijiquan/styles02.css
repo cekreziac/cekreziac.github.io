@@ -382,6 +382,10 @@ color:#d2bd91
 color:#b7c0b5
 }
 
+.td-context{
+    text-align: center;
+}
+
 .training-panel h2{
 font-size:clamp(40px,4vw,58px)}.panel-copy{font-size:12px;
 line-height:1.9;
