@@ -25,10 +25,41 @@ const articles = [
 const translations={en:{back:'← BACK TO THE JOURNAL',category:{beginners:'FOR BEGINNERS',styles:'STYLES & FORMS',practice:'PRACTICE',philosophy:'PHILOSOPHY',wellbeing:'WELLBEING'},read:'MIN READ',contact:'Interested in learning Taijiquan? ',contactLink:'Explore classes in Tirana and online ↗',search:'Search articles...',more:'LOAD MORE ARTICLES',noResults:'No articles match your search. Try another word or category.'},sq:{back:'← KTHEHU TE REVISTA',category:{beginners:'PËR FILLESTARË',styles:'STILET DHE FORMAT',practice:'PRAKTIKA',philosophy:'FILOZOFIA',wellbeing:'MIRËQENIA'},read:'MIN LEXIM',contact:'Dëshironi të mësoni Taijiquan? ',contactLink:'Zbuloni seancat në Tiranë dhe online ↗',search:'Kërko artikuj...',more:'SHFAQ MË SHUMË ARTIKUJ',noResults:'Nuk u gjet asnjë artikull. Provoni një fjalë ose kategori tjetër.'}};
 let language=localStorage.getItem('taiji-language')||'en';let activeCategory='all';let searchTerm='';let visibleCount=6;
 const grid=document.getElementById('article-grid');
-function escapeHTML(value){return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function applyLanguage(){document.documentElement.lang=language;document.querySelectorAll('[data-en][data-sq]').forEach(el=>{el.innerHTML=el.dataset[language]});document.querySelector('.lang-switch').textContent=language==='en'?'SQ':'EN';document.querySelector('.lang-switch').setAttribute('aria-label',language==='en'?'Kalo në shqip':'Switch to English');document.getElementById('article-search').placeholder=translations[language].search;document.getElementById('load-more').querySelector('span').textContent=translations[language].more;renderArticles();}
-function cardMarkup(a){const t=a.title[language],e=a.excerpt[language],cat=translations[language].category[a.category];return `<article class="article-card"><a class="article-image" href="?article=${a.id}" aria-label="${escapeHTML(t)}"><img src="${a.image}" alt="${escapeHTML(a.alt)}" loading="lazy"><span class="article-category">${cat}</span></a><div class="article-meta"><span>${cat}</span><span>·</span><span>${a.minutes} ${translations[language].read}</span></div><h3><a href="?article=${a.id}">${escapeHTML(t)}</a></h3><p>${escapeHTML(e)}</p><a class="read-link" href="?article=${a.id}"><span>${language==='en'?'READ ARTICLE':'LEXO ARTIKULLIN'}</span><b>↗</b></a></article>`;}
-function renderArticles(){if(!grid)return;const filtered=articles.filter(a=>(activeCategory==='all'||a.category===activeCategory)&&(`${a.title[language]} ${a.excerpt[language]}`).toLowerCase().includes(searchTerm));grid.innerHTML=filtered.slice(0,visibleCount).map(cardMarkup).join('');document.getElementById('no-results').hidden=filtered.length!==0;document.getElementById('load-more').hidden=filtered.length<=visibleCount;}
-function renderArticle(id){const a=articles.find(item=>item.id===id);if(!a)return;const lang=translations[language];document.querySelector('main').innerHTML=`<article class="article-view"><a class="article-back" href="index.html">${lang.back}</a><div class="article-meta"><span>${lang.category[a.category]}</span><span>·</span><span>${a.minutes} ${lang.read}</span></div><h1>${escapeHTML(a.title[language])}</h1><p class="article-deck">${escapeHTML(a.excerpt[language])}</p><img class="article-cover" src="${a.image}" alt="${escapeHTML(a.alt)}"><div class="article-body">${a.content[language].map((section,i)=>`${i===1?'<blockquote>'+escapeHTML(language==='en'?'“Move with attention, and let understanding grow through practice.”':'“Lëvizni me vëmendje dhe lejoni që kuptimi të rritet përmes praktikës.”')+'</blockquote>':''}<h2>${escapeHTML(section[0])}</h2><p>${escapeHTML(section[1])}</p>`).join('')}</div><div class="article-footer-note">${lang.contact}<a href="../index.html#training">${lang.contactLink}</a></div></article>`;document.title=a.title[language]+' | THE TAIJI EXPERIENCE';window.scrollTo(0,0);}
-const params=new URLSearchParams(location.search);const articleId=params.get('article');if(articleId){renderArticle(articleId);document.querySelector('.journal-nav .active')?.classList.remove('active');}else{document.getElementById('article-search').addEventListener('input',e=>{searchTerm=e.target.value.trim().toLowerCase();visibleCount=6;renderArticles();});document.querySelectorAll('.category-button').forEach(button=>button.addEventListener('click',()=>{document.querySelector('.category-button.active')?.classList.remove('active');button.classList.add('active');activeCategory=button.dataset.category;visibleCount=6;renderArticles();}));document.getElementById('load-more').addEventListener('click',()=>{visibleCount+=3;renderArticles();});}
-document.querySelector('.lang-switch').addEventListener('click',()=>{language=language==='en'?'sq':'en';localStorage.setItem('taiji-language',language);applyLanguage();if(articleId)renderArticle(articleId);});const menu=document.querySelector('.mobile-menu');menu.addEventListener('click',()=>{const nav=document.querySelector('.journal-nav');const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));});document.getElementById('year').textContent=new Date().getFullYear();applyLanguage();if(articleId)renderArticle(articleId);
+function escapeHTML(value){
+    return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function applyLanguage(){
+    document.documentElement.lang=language;document.querySelectorAll('[data-en][data-sq]').forEach(el=>{el.innerHTML=el.dataset[language]});
+    document.querySelector('.lang-switch').textContent=language==='en'?'SQ':'EN';
+    document.querySelector('.lang-switch').setAttribute('aria-label',language==='en'?'Kalo në shqip':'Switch to English');
+    document.getElementById('article-search').placeholder=translations[language].search;document.getElementById('load-more').querySelector('span').textContent=translations[language].more;
+    renderArticles();
+}
+function cardMarkup(a){
+    const t=a.title[language],e=a.excerpt[language],cat=translations[language].category[a.category];
+    return `<article class="article-card"><a class="article-image" href="?article=${a.id}" aria-label="${escapeHTML(t)}"><img src="${a.image}" alt="${escapeHTML(a.alt)}" loading="lazy"><span class="article-category">${cat}</span></a><div class="article-meta"><span>${cat}</span><span>·</span><span>${a.minutes} ${translations[language].read}</span></div><h3><a href="?article=${a.id}">${escapeHTML(t)}</a></h3><p>${escapeHTML(e)}</p><a class="read-link" href="?article=${a.id}"><span>${language==='en'?'READ ARTICLE':'LEXO ARTIKULLIN'}</span><b>↗</b></a></article>`;
+}
+function renderArticles(){
+    if(!grid)return;
+    const filtered=articles.filter(a=>(activeCategory==='all'||a.category===activeCategory)&&(`${a.title[language]} ${a.excerpt[language]}`).toLowerCase().includes(searchTerm));
+    grid.innerHTML=filtered.slice(0,visibleCount).map(cardMarkup).join('');
+    document.getElementById('no-results').hidden=filtered.length!==0;document.getElementById('load-more').hidden=filtered.length<=visibleCount;
+}
+function renderArticle(id){
+    const a=articles.find(item=>item.id===id);
+    if(!a)return;
+    const lang=translations[language];document.querySelector('main').innerHTML=`<article class="article-view"><a class="article-back" href="index.html">${lang.back}</a><div class="article-meta"><span>${lang.category[a.category]}</span><span>·</span><span>${a.minutes} ${lang.read}</span></div><h1>${escapeHTML(a.title[language])}</h1><p class="article-deck">${escapeHTML(a.excerpt[language])}</p><img class="article-cover" src="${a.image}" alt="${escapeHTML(a.alt)}"><div class="article-body">${a.content[language].map((section,i)=>`${i===1?'<blockquote>'+escapeHTML(language==='en'?'“Move with attention, and let understanding grow through practice.”':'“Lëvizni me vëmendje dhe lejoni që kuptimi të rritet përmes praktikës.”')+'</blockquote>':''}<h2>${escapeHTML(section[0])}</h2><p>${escapeHTML(section[1])}</p>`).join('')}</div><div class="article-footer-note">${lang.contact}<a href="../hyrje.html#training">${lang.contactLink}</a></div></article>`;document.title=a.title[language]+' | THE TAIJI EXPERIENCE';window.scrollTo(0,0);
+}
+const params=new URLSearchParams(location.search);
+const articleId=params.get('article');
+if(articleId){
+    renderArticle(articleId);document.querySelector('.journal-nav .active')?.classList.remove('active');
+}else{
+    document.getElementById('article-search').addEventListener('input',e=>{searchTerm=e.target.value.trim().toLowerCase();visibleCount=6;renderArticles();});
+    document.querySelectorAll('.category-button').forEach(button=>button.addEventListener('click',()=>{document.querySelector('.category-button.active')?.classList.remove('active');button.classList.add('active');activeCategory=button.dataset.category;visibleCount=6;renderArticles();}));
+    document.getElementById('load-more').addEventListener('click',()=>{visibleCount+=3;renderArticles();});
+}
+document.querySelector('.lang-switch').addEventListener('click',()=>{language=language==='en'?'sq':'en';localStorage.setItem('taiji-language',language);applyLanguage();if(articleId)renderArticle(articleId);});
+const menu=document.querySelector('.mobile-menu');
+menu.addEventListener('click',()=>{const nav=document.querySelector('.journal-nav');const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));});
+document.getElementById('year').textContent=new Date().getFullYear();applyLanguage();if(articleId)renderArticle(articleId);

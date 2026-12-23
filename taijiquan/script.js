@@ -28,11 +28,11 @@ document.getElementById('year').textContent = new Date().getFullYear();
 // Replace these contact details before publishing.
 const BUSINESS = {
   whatsapp: '355676927227', // International format, digits only.
-  email: 'taiji.albania@gmail.com'
+  email: 'taichi.albania@gmail.com'
 };
 document.getElementById('whatsapp-link').href = `https://wa.me/${BUSINESS.whatsapp}`;
 document.getElementById('email-link').href = `mailto:${BUSINESS.email}`;
-document.getElementById('email-link').textContent = BUSINESS.email;
+// document.getElementById('email-link').textContent = BUSINESS.email;
 
 const translations = {
   sq: {
