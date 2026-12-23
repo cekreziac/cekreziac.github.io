@@ -382,7 +382,8 @@ color:#d2bd91
 color:#b7c0b5
 }
 
-.tbody-context{
+.table-context{
+    border: 2px solid #333;
     text-align: center;
 }
 
