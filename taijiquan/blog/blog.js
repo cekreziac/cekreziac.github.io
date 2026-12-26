@@ -48,7 +48,10 @@ function renderArticles(){
 function renderArticle(id){
     const a=articles.find(item=>item.id===id);
     if(!a)return;
-    const lang=translations[language];document.querySelector('main').innerHTML=`<article class="article-view"><a class="article-back" href="index.html">${lang.back}</a><div class="article-meta"><span>${lang.category[a.category]}</span><span>·</span><span>${a.minutes} ${lang.read}</span></div><h1>${escapeHTML(a.title[language])}</h1><p class="article-deck">${escapeHTML(a.excerpt[language])}</p><img class="article-cover" src="${a.image}" alt="${escapeHTML(a.alt)}"><div class="article-body">${a.content[language].map((section,i)=>`${i===1?'<blockquote>'+escapeHTML(language==='en'?'“Move with attention, and let understanding grow through practice.”':'“Lëvizni me vëmendje dhe lejoni që kuptimi të rritet përmes praktikës.”')+'</blockquote>':''}<h2>${escapeHTML(section[0])}</h2><p>${escapeHTML(section[1])}</p>`).join('')}</div><div class="article-footer-note">${lang.contact}<a href="../hyrje.html#training">${lang.contactLink}</a></div></article>`;document.title=a.title[language]+' | THE TAIJI EXPERIENCE';window.scrollTo(0,0);
+    const lang=translations[language];
+    document.querySelector('main').innerHTML=`<article class="article-view"><a class="article-back" href="index.html">${lang.back}</a><div class="article-meta"><span>${lang.category[a.category]}</span><span>·</span><span>${a.minutes} ${lang.read}</span></div><h1>${escapeHTML(a.title[language])}</h1><p class="article-deck">${escapeHTML(a.excerpt[language])}</p><img class="article-cover" src="${a.image}" alt="${escapeHTML(a.alt)}"><div class="article-body">${a.content[language].map((section,i)=>`${i===1?'<blockquote>'+escapeHTML(language==='en'?'“Move with attention, and let understanding grow through practice.”':'“Lëvizni me vëmendje dhe lejoni që kuptimi të rritet përmes praktikës.”')+'</blockquote>':''}<h2>${escapeHTML(section[0])}</h2><p>${escapeHTML(section[1])}</p>`).join('')}</div><div class="article-footer-note">${lang.contact}<a href="../hyrje.html#training">${lang.contactLink}</a></div></article>`;
+    document.title=a.title[language]+' | THE TAIJI EXPERIENCE';
+    window.scrollTo(0,0);
 }
 const params=new URLSearchParams(location.search);
 const articleId=params.get('article');

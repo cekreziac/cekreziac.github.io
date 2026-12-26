@@ -33,7 +33,13 @@
       <a href="#instructor" data-i18n="nav-instructor">Instruktori</a>
       <a href="#gallery" data-i18n="nav-gallery">Galeria</a>
       <a href="blog/index.html">Blog</a>
-      <a class="nav-cta" href="#contact" data-i18n="nav-join">Bashkohu</a>
+      <!-- <a class="nav-cta" href="#contact" data-i18n="nav-join">Bashkohu</a> -->
+      <a class="nav-cta"
+        href="#auth-modal"
+        data-open-auth
+        data-i18n="nav-join">
+        Bashkohu
+      </a>
       <button class="language-toggle" type="button" aria-label="Switch to English">EN</button>
     </nav>
   </header>
@@ -130,7 +136,7 @@
                 <tbody class="table-context">
                   <tr>
                     <td>Wudang taichi chuan (9 form)</td>
-                    <td>Hui chun qigong</td>
+                    <td><button>Hui chun qigong</button></td>
                   </tr>
                   <tr>
                     <td>Wudang taichi chuan (18 form)</td>
@@ -191,8 +197,10 @@
         <div class="instructor-copy">
           <p class="eyebrow" data-i18n="instructor-eyebrow">NJIHUNI ME INSTRUKTORIN</p>
           <h2 data-i18n="instructor-title">Udhëzim me<br><em>përkushtim.</em></h2>
-          <p class="instructor-placeholder" data-i18n="instructor-placeholder">[Emri i instruktorit] — këtu do të prezantohet përvoja, formimi dhe filozofia personale e mësimdhënies.</p>
-          <p class="muted" data-i18n="instructor-note">Ky seksion do të plotësohet me biografinë, vitet e praktikës, mësuesit, certifikimet dhe stilet e Taijiquan që udhëheq instruktori.</p>
+          <p class="instructor-placeholder" data-i18n="instructor-placeholder"><strong>Arber Cekrezi</strong> — këtu do të prezantohet përvoja, formimi dhe filozofia personale e mësimdhënies.</p>
+          <p class="muted" data-i18n="instructor-note">
+            <!--Ky seksion do të plotësohet me biografinë, vitet e praktikës, mësuesit, certifikimet dhe stilet e Taijiquan që udhëheq instruktori.-->
+          </p>
           <a class="underlined-link" href="#contact">
             <span data-i18n="instructor-link">Kontakto instruktorin</span> 
             <span>↗</span>
@@ -251,7 +259,7 @@
           </a>
           <a class="contact-email" id="email-link" href="mailto:taichi.albania@gmail.com">Send email</a>
         </div>
-          <div>
+          <!-- <div>
             <table>
               <tr>
                 <td>
@@ -261,7 +269,7 @@
                 </td>
               </tr>
             </table>
-          </div>
+          </div> -->
       </div>
       <div class="contact-aside">
         <div>
@@ -281,6 +289,120 @@
     </section>
   </main>
   <footer class="footer"><a class="brand footer-brand" href="#top"><span class="brand-mark">太極</span><span class="brand-name">THE TAIJI<span>EXPERIENCE</span></span></a><p data-i18n="footer-tagline">Një praktikë. Një rrugëtim. Një mënyrë jetese.</p><a href="#top" class="back-top" data-i18n="back-top">KTHEHU LART ↑</a><small>© <span id="year"></span> THE TAIJI EXPERIENCE. <span data-i18n="copyright">Të gjitha të drejtat e rezervuara.</span></small></footer>
+  
+  <!-- LOGIN / REGISTER MODAL -->
+  <div class="auth-overlay" id="auth-modal" hidden>
+      <div class="auth-card" role="dialog"
+          aria-modal="true"
+          aria-labelledby="auth-title">
+
+          <button class="auth-close"
+                  type="button"
+                  aria-label="Close">
+              &times;
+          </button>
+
+          <div class="auth-heading">
+              <span class="auth-symbol">太極</span>
+              <h2 id="auth-title">Welcome to The Taiji Experience</h2>
+              <p>Continue your journey with Taijiquan.</p>
+          </div>
+
+          <!-- LOGIN / REGISTER TABS -->
+          <div class="auth-tabs">
+              <button type="button"
+                      class="auth-tab active"
+                      data-auth-tab="login">
+                  Login
+              </button>
+
+              <button type="button"
+                      class="auth-tab"
+                      data-auth-tab="register">
+                  Register
+              </button>
+          </div>
+
+          <!-- LOGIN FORM -->
+          <form class="auth-form" id="login-form">
+              <label for="login-email">Email address</label>
+              <input id="login-email"
+                    type="email"
+                    placeholder="you@example.com"
+                    autocomplete="email"
+                    required>
+
+              <label for="login-password">Password</label>
+              <input id="login-password"
+                    type="password"
+                    placeholder="Enter your password"
+                    autocomplete="current-password"
+                    required>
+
+              <button class="auth-submit" type="submit">
+                  Login
+              </button>
+
+              <p class="auth-switch">
+                  Don't have an account?
+                  <button type="button" data-switch-auth="register">
+                      Register
+                  </button>
+              </p>
+          </form>
+
+          <!-- REGISTER FORM -->
+          <form class="auth-form" id="register-form" hidden>
+              <label for="register-name">Full name</label>
+              <input id="register-name"
+                    type="text"
+                    placeholder="Your full name"
+                    autocomplete="name"
+                    required>
+
+              <label for="register-email">Email address</label>
+              <input id="register-email"
+                    type="email"
+                    placeholder="you@example.com"
+                    autocomplete="email"
+                    required>
+
+              <label for="register-password">Create password</label>
+              <input id="register-password"
+                    type="password"
+                    placeholder="At least 8 characters"
+                    minlength="8"
+                    autocomplete="new-password"
+                    required>
+
+              <label for="register-confirm">Confirm password</label>
+              <input id="register-confirm"
+                    type="password"
+                    placeholder="Repeat your password"
+                    minlength="8"
+                    autocomplete="new-password"
+                    required>
+
+              <button class="auth-submit" type="submit">
+                  Create Account
+              </button>
+
+              <p class="auth-switch">
+                  Already have an account?
+                  <button type="button" data-switch-auth="login">
+                      Login
+                  </button>
+              </p>
+          </form>
+
+          <p class="auth-message" id="auth-message"
+            role="status" aria-live="polite"></p>
+
+          <p class="auth-footer">
+              THE TAIJI EXPERIENCE · TIRANA
+          </p>
+      </div>
+  </div>
   <script src="script.js"></script>
 </body>
 </html>
