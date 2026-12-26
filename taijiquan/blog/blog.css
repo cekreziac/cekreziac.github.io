@@ -39,7 +39,8 @@ body{
     letter-spacing:.18em
 }
 
-.journal-header{height:83px;
+.journal-header{
+    height:83px;
     padding:0 6.5%;
     display:flex;
     align-items:center;
@@ -90,14 +91,16 @@ body{
     gap:32px
 }
 
-.journal-nav a,.lang-switch{
-    font:500 11px var(--sans);
+.journal-nav a,
+.lang-switch{
+    font:1200 11px var(--sans);
     letter-spacing:.04em;
     color:#344239;
     text-decoration:none
 }
 
-.journal-nav a:hover,.journal-nav a.active{
+.journal-nav a:hover,
+.journal-nav a.active{
     color:#9b8054
 }
 
@@ -147,7 +150,8 @@ body{
     padding:55px 25px 65px 0
 }
 
-.eyebrow,.section-index{
+.eyebrow,
+.section-index{
     font-size:9px;
     letter-spacing:.22em;
     font-weight:700;
@@ -274,7 +278,8 @@ body{
     transition:transform .6s
 }
 
-.featured-image:hover img,.article-image:hover img{
+.featured-image:hover img,
+.article-image:hover img{
     transform:scale(1.045)
 }
 

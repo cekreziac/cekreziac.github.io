@@ -86,14 +86,16 @@ align-items:center;
 gap:34px
 }
 
-.main-nav a,.language-toggle{
-font:500 11px var(--sans);
+.main-nav a,
+.language-toggle{
+font:1200 11px var(--sans);
 letter-spacing:.04em;
 color:#344239;
 text-decoration:none
 }
 
-.main-nav a:hover,.underlined-link:hover{
+.main-nav a:hover,
+.underlined-link:hover{
 color:#9b8054
 }
 
